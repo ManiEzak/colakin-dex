@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --primary: #2563EB;
+  --primary-dark: #1E40AF;
+  --yellow: #FBBF24;
+  --yellow-light: #FDE68A;
+  --bg: #F1F5F9;
+  --surface: #FFFFFF;
+  --navy: #1E1B4B;
+  --text: #0F172A;
+  --text-muted: #64748B;
+  --radius-card: 40px;
+  --radius-btn: 16px;
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(37, 99, 235, 0.13);
+  --transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--text);
+  background-color: var(--bg);
+  overflow-x: hidden;
+}
+
+/* ─── Glass Effect ─── */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px rgba(37, 99, 235, 0.10);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 24px 64px rgba(37, 99, 235, 0.18);
+  border-color: rgba(251, 191, 36, 0.35);
+}
+
+.glass::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transform: skewX(-25deg);
+  transition: 0.75s;
+}
+
+.glass:hover::after {
+  left: 125%;
+}
+
+.glass-dark {
+  background: rgba(30, 64, 175, 0.15);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* ─── Keyframes ─── */
+@keyframes floatOrb {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-40px) scale(1.05); }
+}
+
+@keyframes floatBadge {
+  from { transform: translateY(0); }
+  to { transform: translateY(-10px); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.2); }
+  50% { box-shadow: 0 0 25px 10px rgba(37, 99, 235, 0.4); }
+}
+
+@keyframes glowYellow {
+  0%, 100% { filter: drop-shadow(0 0 2px rgba(251, 191, 36, 0.2)); }
+  50% { filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.6)); }
+}
+
+@keyframes dashMove {
+  to { stroke-dashoffset: -1000; }
+}
+
+/* ─── Animation Utilities ─── */
+.animate-float-orb  { animation: floatOrb 20s ease-in-out infinite; }
+.animate-float-badge { animation: floatBadge 3s ease-in-out infinite alternate; }
+.animate-pulse-glow  { animation: pulseGlow 2s infinite; }
+.animate-glow-yellow { animation: glowYellow 4s infinite; }
+
+/* ─── Scroll Reveal ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── SVG Dash Line ─── */
+.dash-line {
+  stroke-dasharray: 10;
+  animation: dashMove 30s linear infinite;
+}
+
+/* ─── Background Patterns ─── */
+.neural-grid {
+  background-image: radial-gradient(rgba(37, 99, 235, 0.05) 1.5px, transparent 1.5px);
+  background-size: 40px 40px;
+}
+
+.hero-gradient {
+  background: linear-gradient(135deg, #F1F5F9 0%, #EEF2FF 50%, #DBEAFE 100%);
+}
